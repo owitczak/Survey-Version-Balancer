@@ -1,6 +1,7 @@
 # Survey Version Balancer
 
 Google Sheets-bound Google Apps Script for sequential or researcher-defined assignment of participants to 2+ survey versions.
+Check a 2-version live demonstration here: https://docs.google.com/spreadsheets/d/1JsZU7-S4BrZvCdhXxXMaMur6th8GJsTeCtPycTd6j34/edit?usp=sharing
 
 ## Files included in this repository
 

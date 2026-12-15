@@ -1,4 +1,4 @@
-<img width="4032" height="2218" alt="obraz" src="https://github.com/user-attachments/assets/48fe6940-fc15-4bc8-bc20-bb3a48e2a271" /># Survey Version Balancer
+# Survey Version Balancer
 
 Google Sheets-bound Google Apps Script for sequential or researcher-defined assignment of participants to 2+ survey versions.
 

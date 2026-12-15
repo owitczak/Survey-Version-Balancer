@@ -129,6 +129,11 @@ Example: generator outputs `ABDC`, `BCAD`, `CDBA`, `DACB`. Create four survey ve
 
 Reload Google Sheets after attaching the script, then select **Survey Version Balancer > Check configuration**. Test the deployed `/exec` URL. Clear test assignments before recruitment. Do not alter the Versions or Counterbalancing sequence once recruitment starts. Counts represent **assignments, not completions**. Returning participants can be assigned again. Allocation is predictable, **not randomized**. Google Apps Script's iframe restrictions mean participants click **Continue to questionnaire** after being assigned.
 
+## AI-Assisted Development
+
+Survey Version Balancer was developed using a vibe-coding approach with Microsoft Copilot, powered by the GPT-6 reasoning model.
+The software was created through iterative natural-language prompts, with Microsoft Copilot assisting in generating, modifying, and documenting the Google Apps Script code, HTML interface, and Google Sheets configuration.
+
 ## License
 
 MIT; see LICENSE.

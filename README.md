@@ -1,7 +1,8 @@
 # Survey Version Balancer
 
-Google Sheets-bound Google Apps Script for sequential or researcher-defined assignment of participants to 2+ survey versions.
-Check a 2-version live demonstration here: https://docs.google.com/spreadsheets/d/1JsZU7-S4BrZvCdhXxXMaMur6th8GJsTeCtPycTd6j34/edit?usp=sharing
+**Version 1.0.0** · A Google Sheets-based tool for assigning participants to two or more survey versions using sequential or researcher-defined assignment patterns. No programming knowledge is needed to configure a study.
+
+Check a 2-survey version live demonstration here: https://script.google.com/macros/s/AKfycbx72GbWe076cvsPox7hD083ASCQcAGxmKZWRpxABUoqrA11vvLy-8fh1sHlVyOc2GW8/exec
 
 ## Files included in this repository
 
@@ -22,15 +23,13 @@ You need a Google account, two or more survey links, and the files in this repos
 
 ### Option 1: Copy the ready-made Google Sheet (easiest)
 
-This is my **Google Sheets master template with the script already attached**: https://docs.google.com/spreadsheets/d/1JsZU7-S4BrZvCdhXxXMaMur6th8GJsTeCtPycTd6j34/edit?usp=sharing
-You can use it but make sure to change the details for your own study and later delete the Assignments log.
+Open the [Google Sheets master template](https://docs.google.com/spreadsheets/d/1JsZU7-S4BrZvCdhXxXMaMur6th8GJsTeCtPycTd6j34/edit?usp=sharing). It contains the spreadsheet tabs and an attached script. Make your own copy before editing anything.
 
 1. Open the shared Google Sheet.
 2. Click **File > Make a copy**. Give your copy a name and click **Make a copy**.
-3. Follow **Step 4: Set up your study** below.
-4. Follow **Step 5: Publish your study link** below.
+3. Continue with **Step 4: Set up your study** and **Step 5: Publish your study link** below. Both options use these same steps.
 
-**Note:** Each person must make their own copy and publish their own web app. Do not enter real participant data into the shared master template.
+**Note:** Each researcher needs their own copy and must publish their own web app. Never enter participant data into the shared template. Do not enter real participant data into the shared master template.
 
 ### Option 2: Upload the Excel (.xlsx) template
 
@@ -67,7 +66,7 @@ The Excel file contains the spreadsheet tabs, but **not** the working script. Ad
 2. A new menu named **Survey Version Balancer** should appear at the top.
 3. Do not worry if **Check configuration** reports missing survey URLs yet. You will add these next.
 
-#### Step 4: Set up your study
+### Step 4: Set up your study (both options)
 
 1. Open **Setup**. Replace `[your study title here]`, `[your welcome heading here]`, `[your welcome message here]`, and `[your instructions here]` with your own text.
 2. In **Setup**, choose the **Assignment method**:
@@ -78,7 +77,7 @@ The Excel file contains the spreadsheet tabs, but **not** the working script. Ad
 5. To create more complex orders, we recommend the [CitationEasy Latin Square Counterbalancing Generator](https://www.citationeasy.com/en/tools/latin-square-generator). Create a separate survey form for each generated order, add its link to **Versions**, and list the forms in **Counterbalancing**. The app chooses which **whole survey** a person receives; it does not rearrange questions inside a survey.
 6. From the top menu, click **Survey Version Balancer > Check configuration**. If you see an error, check that all survey links begin with `https://` and that names in **Counterbalancing** match those in **Versions**.
 
-### Step 5: Publish your study link
+### Step 5: Publish your study link (both options)
 
 1. In the Google spreadsheet, click **Extensions > Apps Script**.
 2. In Apps Script, click **Deploy > New deployment**.
@@ -88,22 +87,27 @@ The Excel file contains the spreadsheet tabs, but **not** the working script. Ad
 6. Click **Deploy**. If asked, sign in and allow the requested permissions.
 7. Copy the **Web app URL** ending in `/exec`. This is the link you give to participants.
 8. Open the link yourself to test it. Click **Start questionnaire**, then **Continue to questionnaire**. Check that the correct survey opens and that a new row appears in **Assignments**.
-9. Test the other versions as well. **Before collecting real data**, remove the test rows from **Assignments** so the next assignment starts from 1. Do not remove rows once recruitment begins.
+9. Test the other versions as well. **Before collecting real data**, remove only the test rows from **Assignments**. Do not remove assignment records once recruitment begins.
 
 **You only need to deploy once for a study.** Later changes to text and settings in the spreadsheet appear without deploying again. If you change the **script code**, you must select **Deploy > Manage deployments > Edit > New version > Deploy**.
-### Step 6: Check your results
+### Step 6: Check your results (both options)
 
-Once participants begin using your study link, you can monitor assignments in your Google spreadsheet.
+1. Open **Assignments** to see the assignment number, date and time, and assigned survey version.
+2. Open **Dashboard** to see the total number of assignments and how many were assigned to each version.
+3. Remember that these numbers show **assignments, not completed questionnaires**. The tool does not know whether someone finished a survey.
 
-1. Open the **Assignments** tab to see which survey version was assigned to each participant, along with the date and time of assignment.
-2. Open the **Dashboard** tab to see the total number of assignments and how many participants were assigned to each survey version.
-3. Remember that these numbers represent **survey assignments, not completed questionnaires**.
+**Spreadsheet troubleshooting:** If **Configured versions** in `Dashboard!B3` shows `#NAME?` after importing the Excel file, replace the formula with `=COUNTA(Versions!B2:B)`. This counts nonempty URL cells, not necessarily valid URLs. If your Google Sheets uses a different locale, you may need to adjust formula separators in other formulas.
 
-**Troubleshooting:** If the **Configured versions** field in `Dashboard!B3` displays `#NAME?` after importing the Excel template, replace the formula with:
+## Example surveys
 
-`=COUNTA(Versions!B2:B)`
+The online master template may contain two example surveys (Version A and Version B). These are for testing only. The downloadable Excel file may not include their URLs.
 
-This counts the number of non-empty survey URL cells in the Versions tab.
+1. Open **Versions** and replace the example links with your own survey links before recruiting anyone.
+2. Add or remove versions as needed (minimum two).
+3. If you use **Custom**, update **Counterbalancing** so its version names match **Versions**. If you use **Sequential**, the Counterbalancing tab is ignored.
+4. Check the configuration and test each survey link. Remove test assignment rows before recruitment.
+
+For a two-version study, the repeating assignment cycle can be A, B, A, B, ... . This is simple alternation, **not** a Latin square for stimulus order.
 
 ## Spreadsheet tabs
 
@@ -113,21 +117,37 @@ This counts the number of non-empty survey URL cells in the Versions tab.
 - **Dashboard**: Live assignment counts and shares.
 - **Assignments**: Automatic record of assignment number, timestamp, version, URL, method, cycle position, and notes.
 
-## Recommended external generator
+## Custom counterbalancing and recommended generator
 
-Use [CitationEasy Latin Square Counterbalancing Generator](https://www.citationeasy.com/en/tools/latin-square-generator). Select **Balanced (Williams)** for position and first-order carryover balance, or **Simple cyclic** for position balance only. Copy its generated condition orders. Create one survey form for each order, add the forms' URLs to Versions, and list their names in Counterbalancing in the desired repeating assignment order. The script assigns whole survey forms; it cannot rearrange questions inside Microsoft Forms or Google Forms.
+Use [CitationEasy Latin Square Counterbalancing Generator](https://www.citationeasy.com/en/tools/latin-square-generator). Select **Balanced (Williams)** for position and first-order carryover balance, or **Simple cyclic** for position balance only. Copy its generated condition orders. Create one survey form for each order, add the forms' URLs to Versions, and list their names in Counterbalancing in the desired repeating assignment order. The script assigns whole survey forms; it cannot rearrange questions inside Microsoft Forms or Google Forms. The researcher must create a separate survey for each desired stimulus order. A custom pattern is not automatically statistically balanced.
 
 Example: generator outputs `ABDC`, `BCAD`, `CDBA`, `DACB`. Create four survey versions named `Order 1` to `Order 4`. In Counterbalancing use `1 | Order 1 | ABDC`, `2 | Order 2 | BCAD`, `3 | Order 3 | CDBA`, `4 | Order 4 | DACB`. Every four assignments the cycle repeats. Custom patterns can repeat versions and need not be balanced.
 
-## Use and limitations
+## Research limitations
 
-Reload Google Sheets after attaching the script, then select **Survey Version Balancer > Check configuration**. Test the deployed `/exec` URL. Clear test assignments before recruitment. Do not alter the Versions or Counterbalancing sequence once recruitment starts. Counts represent **assignments, not completions**. Returning participants can be assigned again. Allocation is predictable, **not randomized**. Google Apps Script's iframe restrictions mean participants click **Continue to questionnaire** after being assigned.
+- The tool counts **assignments, not completed surveys**.
+- The same person may receive another assignment if they start again. The tool does not identify participants or prevent repeat entries.
+- Assignment order is predictable and **not randomized**.
+- Do not change the version list or counterbalancing pattern during recruitment, because doing so can change the assignment balance.
+- Participants click **Start questionnaire**, followed by **Continue to questionnaire**. The second click is needed because Google Apps Script does not reliably support automatic redirects.
+- Each study owner is responsible for testing the links and following applicable research ethics and data-protection requirements.
+
+
+## How to cite
+
+If you use Survey Version Balancer in a thesis, research project, or publication, please cite the software:
+
+Witczak, O. (2026). *Survey Version Balancer* (Version 1.0.0) [Computer software]. GitHub. https://github.com/owitczak/Survey-Version-Balancer/
+
+**In-text citation:** (Witczak, 2026)
+
+For reproducibility, cite the software version used in your study. If a versioned GitHub release is available, you can also link directly to that release.
 
 ## AI-Assisted Development
 
-Survey Version Balancer was developed using a vibe-coding approach with Microsoft Copilot, powered by the GPT-6 reasoning model.
+Survey Version Balancer was developed by Olga Witczak using a vibe-coding approach with Microsoft Copilot, powered by the GPT-6 reasoning model.
 The software was created through iterative natural-language prompts, with Microsoft Copilot assisting in generating, modifying, and documenting the Google Apps Script code, HTML interface, and Google Sheets configuration.
 
 ## License
 
-MIT; see LICENSE.
+This project is distributed under the MIT License. See [`LICENSE`](LICENSE).

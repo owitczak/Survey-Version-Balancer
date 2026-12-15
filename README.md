@@ -35,7 +35,7 @@ You can use it but make sure to change the details for your own study and later 
 
 Use this option if you downloaded the project from GitHub and do not have a ready-made Google Sheet to copy.
 
-**Step 1: Upload the spreadsheet**
+#### Step 1: Upload the spreadsheet
 
 1. Download `Survey_Version_Balancer_Sheet_Template.xlsx` from this repository.
 2. Open [Google Sheets](https://sheets.google.com) and sign in.
@@ -46,7 +46,7 @@ Use this option if you downloaded the project from GitHub and do not have a read
 7. Check that you can see these five tabs at the bottom: **Setup**, **Versions**, **Counterbalancing**, **Dashboard**, and **Assignments**.
 8. Rename the Google spreadsheet if you wish.
 
-**Step 2: Add the script**
+#### Step 2: Add the script
 
 The Excel file contains the spreadsheet tabs, but **not** the working script. Add it once:
 
@@ -60,13 +60,13 @@ The Excel file contains the spreadsheet tabs, but **not** the working script. Ad
 8. Open `Index.html` from the downloaded project folder. Copy all of its contents and paste them into the new HTML file in Apps Script.
 9. Click **Save** again.
 
-**Step 3: Check that the script is connected**
+#### Step 3: Check that the script is connected
 
 1. Go back to your Google spreadsheet and refresh the page.
 2. A new menu named **Survey Version Balancer** should appear at the top.
 3. Do not worry if **Check configuration** reports missing survey URLs yet. You will add these next.
 
-### Step 4: Set up your study
+#### Step 4: Set up your study
 
 1. Open **Setup**. Replace `[your study title here]`, `[your welcome heading here]`, `[your welcome message here]`, and `[your instructions here]` with your own text.
 2. In **Setup**, choose the **Assignment method**:
@@ -90,26 +90,19 @@ The Excel file contains the spreadsheet tabs, but **not** the working script. Ad
 9. Test the other versions as well. **Before collecting real data**, remove the test rows from **Assignments** so the next assignment starts from 1. Do not remove rows once recruitment begins.
 
 **You only need to deploy once for a study.** Later changes to text and settings in the spreadsheet appear without deploying again. If you change the **script code**, you must select **Deploy > Manage deployments > Edit > New version > Deploy**.
-
 ### Step 6: Check your results
 
-- **Assignments** records the survey version given to each person and the date and time.
-- **Dashboard** shows how many assignments each version has received. It does **not** show how many surveys were completed.
-- If **Configured versions** in `Dashboard!B3` shows `#NAME?` after importing the Excel file, replace its formula with `=COUNTA(Versions!B2:B)`.
+Once participants begin using your study link, you can monitor assignments in your Google spreadsheet.
 
+1. Open the **Assignments** tab to see which survey version was assigned to each participant, along with the date and time of assignment.
+2. Open the **Dashboard** tab to see the total number of assignments and how many participants were assigned to each survey version.
+3. Remember that these numbers represent **survey assignments, not completed questionnaires**.
 
+**Troubleshooting:** If the **Configured versions** field in `Dashboard!B3` displays `#NAME?` after importing the Excel template, replace the formula with:
 
+`=COUNTA(Versions!B2:B)`
 
-**What happens:** participant 1 gets A, participant 2 gets B, participant 3 gets A, and so on. Both survey URLs remain visible as an immediately usable demonstration. The dashboard and assignment log record whichever version was assigned.
-
-**Instructions for students/researchers:**
-1. Make a copy of the master Google Sheet. The two example surveys and the two-position custom pattern are there to illustrate how the tool works.
-2. Try the example if desired, then **replace the example URLs with your own study's survey URLs before recruiting participants**. Do not accidentally send real participants to the example forms.
-3. For a simple A/B study, leave the two-row counterbalancing cycle unchanged. For more versions, add rows to Versions and update the Counterbalancing cycle accordingly. Alternatively choose `Sequential` in Setup, which ignores the Counterbalancing tab and cycles through all configured Versions in row order.
-4. If using a Latin square, generate orders using [CitationEasy](https://www.citationeasy.com/en/tools/latin-square-generator), create one survey form per order, add the forms in Versions, and replace the example counterbalancing rows with the chosen cycle. Ensure the version names match exactly.
-5. Run **Check configuration**, test the web app, and clear only the test assignment records before starting recruitment. Keep the configuration fixed during recruitment.
-
-The supplied example is **simple A/B alternation**, not a Latin square for multi-condition stimulus ordering.
+This counts the number of non-empty survey URL cells in the Versions tab.
 
 ## Spreadsheet tabs
 

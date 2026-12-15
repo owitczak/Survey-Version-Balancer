@@ -1,6 +1,19 @@
-# Survey Version Balancer v0.3
+<img width="4032" height="2218" alt="obraz" src="https://github.com/user-attachments/assets/48fe6940-fc15-4bc8-bc20-bb3a48e2a271" /># Survey Version Balancer
 
 Google Sheets-bound Google Apps Script for sequential or researcher-defined assignment of participants to 2+ survey versions.
+
+## Files included in this repository
+
+| File | Description |
+|---|---|
+| `README.md` | Step-by-step instructions for installing, setting up, and using Survey Version Balancer. |
+| `Survey_Version_Balancer_Sheet_Template.xlsx` | Excel template containing the five spreadsheet tabs. Upload this file to Google Sheets to get started. |
+| `Code.gs` | The Google Apps Script that assigns participants to survey versions and records assignments. |
+| `Index.html` | The webpage participants see when they open the study link. |
+| `appsscript.json` | Contains technical settings for Google Apps Script. You do not need to open, edit, or upload this file when following the beginner installation instructions. |
+| `LICENSE` | The MIT license, which explains how others may use, share, and modify the tool. |
+
+**Note:** When following the beginner installation instructions, you only need to copy `Code.gs` and `Index.html` into Google Apps Script. You can ignore `appsscript.json`, as Google Apps Script manages this file automatically.
 
 ## Getting started (step by step)
 
